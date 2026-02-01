@@ -51,7 +51,9 @@ const Header = () => {
         <button
           className="nav-toggle"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation"
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
+          aria-controls="nav-list"
         >
           ☰
         </button>

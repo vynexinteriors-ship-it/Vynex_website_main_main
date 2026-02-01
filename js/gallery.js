@@ -29,54 +29,77 @@ document.addEventListener('DOMContentLoaded', function() {
   const lightboxPrev = document.getElementById('lightboxPrev');
   const lightboxNext = document.getElementById('lightboxNext');
 
+  if (!lightbox || !lightboxImage || !lightboxClose || !lightboxPrev || !lightboxNext) {
+    console.warn('Lightbox elements not found');
+    return;
+  }
+
   let currentImageIndex = 0;
   const galleryImages = Array.from(document.querySelectorAll('.gallery-item-image'));
 
   galleryImages.forEach((img, index) => {
-    img.addEventListener('click', () => {
-      currentImageIndex = index;
-      openLightbox(img.src, img.alt);
-    });
+    if (img) {
+      img.addEventListener('click', () => {
+        currentImageIndex = index;
+        openLightbox(img.src, img.alt);
+      });
+    }
   });
 
   function openLightbox(src, alt) {
-    lightboxImage.src = src;
-    lightboxImage.alt = alt;
-    lightbox.style.display = 'flex';
+    if (lightboxImage && lightbox) {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightbox.style.display = 'flex';
+    }
   }
 
   function closeLightbox() {
-    lightbox.style.display = 'none';
+    if (lightbox) {
+      lightbox.style.display = 'none';
+    }
   }
 
   function showPrevImage() {
     currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
     const img = galleryImages[currentImageIndex];
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt;
+    if (img && lightboxImage) {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+    }
   }
 
   function showNextImage() {
     currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
     const img = galleryImages[currentImageIndex];
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt;
+    if (img && lightboxImage) {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+    }
   }
 
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightboxPrev.addEventListener('click', showPrevImage);
-  lightboxNext.addEventListener('click', showNextImage);
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', showPrevImage);
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', showNextImage);
+  }
 
   // Close lightbox when clicking outside the image
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
 
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {
-    if (lightbox.style.display === 'flex') {
+    if (lightbox && lightbox.style.display === 'flex') {
       if (e.key === 'Escape') {
         closeLightbox();
       } else if (e.key === 'ArrowLeft') {

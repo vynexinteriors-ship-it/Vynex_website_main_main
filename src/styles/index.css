@@ -1,0 +1,47 @@
+/* =============================================
+   VYNEX WEBSITE - UNIFIED STYLESHEET
+   ============================================= */
+
+/* 1. Variables - Design tokens and CSS custom properties */
+@import './variables.css';
+
+/* 2. Global Styles - Reset, typography, base elements */
+@import './global.css';
+
+/* 3. Gallery Page Specific Styles */
+@import './gallery.css';
+
+/* =============================================
+   Additional Unified Styles Section
+   ============================================= */
+
+/* Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}
